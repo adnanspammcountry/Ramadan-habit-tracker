@@ -7,7 +7,7 @@ export const API = {
 };
 
 export const APP = {
-	name: "রমজান হ্যাবিট ট্র্যাকার",
+	name: "Amal/আমল",
 	storagePrefix: "ramadan_habit_tracker",
 };
 
@@ -19,6 +19,8 @@ export const SUBSCRIPTION = {
 	amount: (env.VITE_DAILY_CHARGE as string | undefined) || "৳২.৭৮",
 	billing: "প্রতিদিন",
 	taxNote: (env.VITE_PRICE_NOTE as string | undefined) || null,
+	eligibilityBn: "সাবস্ক্রিপশন সুবিধা শুধুমাত্র Robi Circle ব্যবহারকারীদের জন্য।",
+	eligibilityEn: "Subscription is exclusively available to Robi Circle users.",
 	termsUrl: (env.VITE_TERMS_URL as string | undefined) || null,
 	privacyUrl: (env.VITE_PRIVACY_URL as string | undefined) || null,
 };

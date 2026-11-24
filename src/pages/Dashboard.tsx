@@ -61,6 +61,7 @@ export function Dashboard({
 				<div className="row">
 					<Logo size={38} />
 					<div>
+						<span className="login-brand">{APP.name}</span>
 						<h1>আসসালামু আলাইকুম</h1>
 						<p className="muted">
 							{fmtDate(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}

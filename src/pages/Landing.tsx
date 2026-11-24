@@ -14,7 +14,7 @@ export function normalizeBdPhone(input: string): string | null {
 const priceLabel = `${SUBSCRIPTION.billing} ${SUBSCRIPTION.amount}${SUBSCRIPTION.taxNote ? ` (${SUBSCRIPTION.taxNote})` : ""}`;
 const disclosure = `${SUBSCRIPTION.billing} ${SUBSCRIPTION.amount} সাবস্ক্রিপশন চার্জ প্রযোজ্য।`;
 
-const hasBengali = (s: string) => /[ঀ-৿]/.test(s);
+const hasBengali = (s: string) => /[\u0980-\u09FF]/.test(s);
 
 type IconName = "salah" | "quran" | "fasting" | "zikr" | "habit" | "stats";
 
@@ -107,6 +107,7 @@ function LoginCard({ onAuthed }: { onAuthed: (s: AuthSession) => void }) {
 		<div className="card login-card">
 			<div className="login-head">
 				<Logo size={44} />
+				<span className="login-brand">{APP.name}</span>
 				<h2>
 					{step === "phone" ? "লগইন করুন" : "ওটিপি দিন"}
 				</h2>
@@ -182,6 +183,11 @@ function LoginCard({ onAuthed }: { onAuthed: (s: AuthSession) => void }) {
 					<b>সাবস্ক্রিপশন:</b>{" "}
 					{priceLabel}
 				</p>
+				<p className="eligibility" style={{ marginTop: 6 }}>
+					{SUBSCRIPTION.eligibilityBn}
+					<br />
+					<span lang="en">{SUBSCRIPTION.eligibilityEn}</span>
+				</p>
 				<p style={{ marginTop: 6 }}>আপনার আমলের তথ্য শুধু আপনার ডিভাইসে সংরক্ষিত থাকে।</p>
 				{(SUBSCRIPTION.termsUrl || SUBSCRIPTION.privacyUrl) && (
 					<p style={{ marginTop: 6 }}>
@@ -228,6 +234,11 @@ export function Landing({ onAuthed }: { onAuthed: (s: AuthSession) => void }) {
 				<div className="price-box">
 					<b>সাবস্ক্রিপশন:</b>{" "}
 					{priceLabel}
+					<p className="eligibility" style={{ marginTop: 6 }}>
+						{SUBSCRIPTION.eligibilityBn}
+						<br />
+						<span lang="en">{SUBSCRIPTION.eligibilityEn}</span>
+					</p>
 				</div>
 			</section>
 			<section className="landing-right">

@@ -562,3 +562,16 @@ label.field {
 .bars span.empty {
 	background: var(--line);
 }
+.login-brand {
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--primary);
+}
+.eligibility {
+	font-size: 0.88rem;
+	line-height: 1.6;
+}
+.price-box .eligibility {
+	color: #cde4d9;
+}
