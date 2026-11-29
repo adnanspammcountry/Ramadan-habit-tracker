@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/lokhal/:path*", "destination": "https://appsbackend.lokhalapps.com/v1/:path*" }
+  ]
+}
