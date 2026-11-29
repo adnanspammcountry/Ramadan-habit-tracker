@@ -2,7 +2,7 @@
 import { API } from "../config/app";
 
 const BACKEND_URL = API.backend; // https://appsbackend.lokhalapps.com/v1 (override: VITE_BACKEND_URL)
-const APP_NAME = "Ramadan Habit tracker"; // must match the exact app slug registered on the lokhalapps backend
+const APP_NAME = "amal"; // must match the exact app slug registered on the lokhalapps backend
 
 /**
  * Converts BD phone to correct BDApps subscriberId format: tel:8801XXXXXXXXX

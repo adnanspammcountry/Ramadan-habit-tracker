@@ -3,7 +3,7 @@ const env = import.meta.env;
 export const API = {
 	backend:
 		(env.VITE_BACKEND_URL as string | undefined) ||
-		"https://appsbackend.lokhalapps.com/v1",
+		"https://backend.proappsbd.com/v1",
 };
 
 export const APP = {
