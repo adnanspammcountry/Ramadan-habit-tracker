@@ -3,12 +3,14 @@ import { Card, Logo } from "../components/ui";
 export function Gate({
 	phase,
 	status,
+	waiting,
 	message,
 	onRetry,
 	onLogout,
 }: {
 	phase: "checking" | "inactive" | "error";
 	status?: string;
+	waiting?: boolean;
 	message?: string;
 	onRetry: () => void;
 	onLogout: () => void;
@@ -19,7 +21,16 @@ export function Gate({
 				<Card>
 					<div className="stack" style={{ textAlign: "center", justifyItems: "center" }}>
 						<Logo size={48} />
-						{phase === "checking" && <p role="status">সাবস্ক্রিপশন যাচাই হচ্ছে…</p>}
+						{phase === "checking" && (
+							<div role="status">
+								<p>সাবস্ক্রিপশন যাচাই হচ্ছে…</p>
+								{waiting && (
+									<p className="muted" style={{ marginTop: 6 }}>
+										সাবস্ক্রিপশন চালু হতে কিছুক্ষণ সময় লাগতে পারে। অনুগ্রহ করে এই পাতা বন্ধ করবেন না।
+									</p>
+								)}
+							</div>
+						)}
 						{phase === "inactive" && (
 							<>
 								<h2 style={{ justifyContent: "center", margin: 0 }}>
@@ -31,6 +42,9 @@ export function Gate({
 										: /PENDING/i.test(status ?? "")
 											? "সাবস্ক্রিপশনের চার্জ প্রক্রিয়াধীন। কিছুক্ষণ পর আবার যাচাই করুন।"
 											: `সাবস্ক্রিপশনের বর্তমান অবস্থা: ${status ?? "অজানা"}। এই অবস্থায় প্রবেশ করা যাবে না।`}
+								</p>
+								<p className="muted">
+									এইমাত্র সাবস্ক্রাইব করে থাকলে এক-দুই মিনিট পর আবার যাচাই করুন। চার্জ কাটা হয়ে সাবস্ক্রিপশন চালু না হলে সাপোর্টে জানান।
 								</p>
 							</>
 						)}
