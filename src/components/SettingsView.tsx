@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { Tracker } from "../hooks/useTracker";
+import { bdAppsApi } from "../services/api";
+import { SUBSCRIPTION } from "../config/app";
 import { Card, NumberField } from "./ui";
 
 export function SettingsView({
@@ -13,6 +16,32 @@ export function SettingsView({
 	onLogout: () => void;
 }) {
 	const s = t.settings;
+	const [busy, setBusy] = useState(false);
+	const [unsubError, setUnsubError] = useState<string | null>(null);
+
+	const unsubscribe = async () => {
+		const ok = window.confirm(
+			`আপনি কি নিশ্চিত যে ${phone} নম্বরের সাবস্ক্রিপশন বাতিল করবেন?\n\nবাতিল করলে এই অ্যাপে আর প্রবেশ করা যাবে না। আপনার ডিভাইসে সংরক্ষিত আমলের তথ্য মুছবে না।`,
+		);
+		if (!ok) return;
+		setBusy(true);
+		setUnsubError(null);
+		try {
+			await bdAppsApi.unsubscribe(phone);
+			window.alert("আপনার সাবস্ক্রিপশন বাতিল হয়েছে।");
+			onLogout();
+		} catch (e) {
+			const msg = (e as Error).message;
+			setUnsubError(
+				/[\u0980-\u09FF]/.test(msg)
+					? msg
+					: "সাবস্ক্রিপশন বাতিল করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+			);
+		} finally {
+			setBusy(false);
+		}
+	};
+
 	return (
 		<div className="stack">
 			<Card title="রমজান">
@@ -50,7 +79,16 @@ export function SettingsView({
 				<p className="muted">
 					সাবস্ক্রিপশন: সক্রিয়{offline ? " (অফলাইনে সর্বশেষ সফল যাচাই অনুযায়ী)" : ""}
 				</p>
-				<button className="btn btn-danger" style={{ marginTop: 12 }} onClick={onLogout}>লগআউট</button>
+				<p className="muted">
+					চার্জ: {SUBSCRIPTION.billing} {SUBSCRIPTION.amount}
+				</p>
+				<div className="row" style={{ marginTop: 12 }}>
+					<button className="btn" onClick={onLogout} disabled={busy}>লগআউট</button>
+					<button className="btn btn-danger" onClick={unsubscribe} disabled={busy}>
+						{busy ? "বাতিল হচ্ছে…" : "সাবস্ক্রিপশন বাতিল করুন (Unsubscribe)"}
+					</button>
+				</div>
+				{unsubError && <p className="error" role="alert" style={{ marginTop: 10 }}>{unsubError}</p>}
 			</Card>
 		</div>
 	);
