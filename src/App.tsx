@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AuthSession, clearStoredAuthSession, getStoredAuthSession } from "./lib/auth";
-import { Access, checkAccess, clearVerification } from "./lib/access";
+import { Access, ENFORCE_STATUS_CHECK, checkAccess, clearVerification } from "./lib/access";
 import { useTheme } from "./hooks/useTheme";
 import { Landing } from "./pages/Landing";
 import { Gate } from "./pages/Gate";
@@ -26,6 +26,10 @@ export default function App() {
 	useEffect(() => {
 		setAccess(null);
 		if (!phone) return;
+		if (!ENFORCE_STATUS_CHECK) {
+			setAccess({ state: "active", offline: false });
+			return;
+		}
 		let cancelled = false;
 		const fresh = !!session && Date.now() - session.createdAt < FRESH_LOGIN_MS;
 		void (async () => {

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Tracker } from "../hooks/useTracker";
 import { bdAppsApi } from "../services/api";
 import { SUBSCRIPTION } from "../config/app";
+import { ENFORCE_STATUS_CHECK } from "../lib/access";
 import { Card, NumberField } from "./ui";
 
 export function SettingsView({
@@ -77,7 +78,9 @@ export function SettingsView({
 			<Card title="অ্যাকাউন্ট">
 				<p className="muted">লগইন করা নম্বর: {phone}</p>
 				<p className="muted">
-					সাবস্ক্রিপশন: সক্রিয়{offline ? " (অফলাইনে সর্বশেষ সফল যাচাই অনুযায়ী)" : ""}
+					{ENFORCE_STATUS_CHECK
+						? `সাবস্ক্রিপশন: সক্রিয়${offline ? " (অফলাইনে সর্বশেষ সফল যাচাই অনুযায়ী)" : ""}`
+						: "সাবস্ক্রিপশন: লগইনের সময় BDApps-এ নিশ্চিত হয়েছে"}
 				</p>
 				<p className="muted">
 					চার্জ: {SUBSCRIPTION.billing} {SUBSCRIPTION.amount}

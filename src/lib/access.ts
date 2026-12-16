@@ -6,6 +6,15 @@ export type Access =
 	| { state: "inactive"; status: string }
 	| { state: "error"; message: string };
 
+/**
+ * The status endpoint currently reports UNREGISTERED even for numbers BDApps
+ * itself treats as subscribed. Until it is fixed the gate is OFF by default:
+ * access follows the BDApps login result (already registered, or OTP verified).
+ * Set VITE_ENFORCE_SUBSCRIPTION_CHECK=true to require REGISTERED again.
+ */
+export const ENFORCE_STATUS_CHECK =
+	import.meta.env.VITE_ENFORCE_SUBSCRIPTION_CHECK === "true";
+
 const KEY = `${APP.storagePrefix}_sub_verified`;
 const GRACE_MS = 7 * 24 * 60 * 60 * 1000;
 
