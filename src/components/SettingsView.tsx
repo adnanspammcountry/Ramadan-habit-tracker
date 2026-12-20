@@ -33,10 +33,13 @@ export function SettingsView({
 			onLogout();
 		} catch (e) {
 			const msg = (e as Error).message;
+			const offline = !navigator.onLine || /failed to fetch|networkerror|load failed/i.test(msg);
 			setUnsubError(
 				/[\u0980-\u09FF]/.test(msg)
 					? msg
-					: "সাবস্ক্রিপশন বাতিল করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+					: offline
+						? "সাবস্ক্রিপশন বাতিল করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"
+						: `সাবস্ক্রিপশন বাতিল করা যায়নি। সার্ভারের বার্তা: ${msg}`,
 			);
 		} finally {
 			setBusy(false);
